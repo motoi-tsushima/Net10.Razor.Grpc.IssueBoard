@@ -1,0 +1,47 @@
+@page "{id:int}"
+@model Net10.Razor.Grpc.IssueBoard.Pages.Issues.DetailModel
+@{
+    ViewData["Title"] = "課題内容表示";
+    var issue = Model.Issue;
+}
+
+<h2>課題内容表示</h2>
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">記入者氏名</dt>
+    <dd class="col-sm-9">@issue.AuthorName</dd>
+
+    <dt class="col-sm-3">登録日時</dt>
+    <dd class="col-sm-9">@issue.CreatedAt.ToDateTime().ToLocalTime().ToString("yyyy/MM/dd HH:mm:ss")</dd>
+
+    <dt class="col-sm-3">カテゴリ名</dt>
+    <dd class="col-sm-9">@(string.IsNullOrEmpty(issue.Category) ? "-" : issue.Category)</dd>
+
+    <dt class="col-sm-3">課題タイトル</dt>
+    <dd class="col-sm-9">@issue.Title</dd>
+
+    <dt class="col-sm-3">課題の文面</dt>
+    <dd class="col-sm-9" style="white-space:pre-wrap">@issue.Description</dd>
+
+    <dt class="col-sm-3">現在の状況</dt>
+    <dd class="col-sm-9">@DetailModel.GetStatusName(issue.Status)</dd>
+
+    <dt class="col-sm-3">解決の文面</dt>
+    <dd class="col-sm-9" style="white-space:pre-wrap">@issue.Resolution</dd>
+
+    <dt class="col-sm-3">解決担当者名</dt>
+    <dd class="col-sm-9">@issue.ResolverName</dd>
+
+    <dt class="col-sm-3">最終結果日時</dt>
+    <dd class="col-sm-9">
+        @(issue.ResolvedAt is not null
+            ? issue.ResolvedAt.ToDateTime().ToLocalTime().ToString("yyyy/MM/dd HH:mm:ss")
+            : string.Empty)
+    </dd>
+</dl>
+
+<div class="d-flex gap-2 mt-3">
+    <a asp-page="Edit" asp-route-id="@issue.Id" class="btn btn-primary">編集</a>
+    <a asp-page="Delete" asp-route-id="@issue.Id" class="btn btn-danger">削除</a>
+    <a asp-page="Index" class="btn btn-secondary">戻る</a>
+</div>

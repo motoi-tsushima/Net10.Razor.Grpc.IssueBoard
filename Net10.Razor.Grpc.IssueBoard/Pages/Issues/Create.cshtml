@@ -1,0 +1,59 @@
+@page
+@model Net10.Razor.Grpc.IssueBoard.Pages.Issues.CreateModel
+@{
+    ViewData["Title"] = "課題新規登録";
+}
+
+<h2>課題新規登録</h2>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.AuthorName" class="form-label"></label>
+        <input asp-for="Input.AuthorName" id="authorName" class="form-control" />
+        <span asp-validation-for="Input.AuthorName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Category" class="form-label"></label>
+        <input asp-for="Input.Category" class="form-control" />
+        <span asp-validation-for="Input.Category" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Title" class="form-label"></label>
+        <input asp-for="Input.Title" class="form-control" />
+        <span asp-validation-for="Input.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Description" class="form-label"></label>
+        <textarea asp-for="Input.Description" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Input.Description" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">登録</button>
+        <a asp-page="Index" class="btn btn-secondary">戻る</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const key = 'issueBoard_authorName';
+            const input = document.getElementById('authorName');
+            const saved = localStorage.getItem(key);
+            if (saved && !input.value) {
+                input.value = saved;
+            }
+            document.querySelector('form').addEventListener('submit', function () {
+                if (input.value) {
+                    localStorage.setItem(key, input.value);
+                }
+            });
+        })();
+    </script>
+}

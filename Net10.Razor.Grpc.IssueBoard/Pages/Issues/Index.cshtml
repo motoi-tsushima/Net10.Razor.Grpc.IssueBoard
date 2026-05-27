@@ -1,0 +1,44 @@
+@page
+@model Net10.Razor.Grpc.IssueBoard.Pages.Issues.IndexModel
+@{
+    ViewData["Title"] = "課題一覧";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>課題一覧</h2>
+    <a asp-page="Create" class="btn btn-primary">課題登録</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>記入者氏名</th>
+            <th>登録日時</th>
+            <th>カテゴリ名</th>
+            <th>課題タイトル</th>
+            <th>現在の状況</th>
+            <th>解決担当者名</th>
+            <th>最終結果日時</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var issue in Model.Issues)
+        {
+            <tr style="cursor:pointer;" onclick="location.href='@Url.Page("Detail", new { id = issue.Id })'">
+                <td>@issue.AuthorName</td>
+                <td>@issue.CreatedAt.ToDateTime().ToLocalTime().ToString("yyyy/MM/dd HH:mm")</td>
+                <td>@issue.Category</td>
+                <td>
+                    <a asp-page="Detail" asp-route-id="@issue.Id">@issue.Title</a>
+                </td>
+                <td>@IndexModel.GetStatusName(issue.Status)</td>
+                <td>@issue.ResolverName</td>
+                <td>
+                    @(issue.ResolvedAt is not null
+                        ? issue.ResolvedAt.ToDateTime().ToLocalTime().ToString("yyyy/MM/dd HH:mm")
+                        : string.Empty)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
